@@ -58,7 +58,7 @@ try {
             header('Location: ' . BASE_URL . '/views/admin_dashboard.php');
             break;
         case 'Doctor':
-            header('Location: ' . BASE_URL . '/views/doctor_dashboard.php');
+            header('Location: ' . BASE_URL . '/views/doctor_perfil.php');
             break;
         case 'Recepcionista':
             header('Location: ' . BASE_URL . '/views/recepcion_dashboard.php');

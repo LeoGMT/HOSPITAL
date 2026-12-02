@@ -8,7 +8,7 @@ $modelo = new CitaModel();
 $especialidades = $modelo->obtenerEspecialidades();
 $servicios = $modelo->obtenerServiciosActivos();
 
-// Agrupa doctores por especialidad para filtrar sin recargar o vía selección
+// Agrupa doctores por especialidad
 $doctoresPorEspecialidad = [];
 foreach ($especialidades as $esp) {
     $idEsp = (int) $esp['id_especialidad'];
@@ -18,7 +18,7 @@ foreach ($especialidades as $esp) {
 $errorFlash = getFlash('cita_error');
 $exitoFlash = getFlash('cita_exito');
 
-// Límites de política: mínimo +48 horas, máximo +3 meses
+// Politicas
 $fechaMinStr = date('Y-m-d', strtotime('+48 hours'));
 $fechaMaxStr = date('Y-m-d', strtotime('+3 months'));
 $fechaMaxExclusivaCal = date('Y-m-d', strtotime('+3 months +1 day'));
@@ -63,7 +63,7 @@ $fechaMaxExclusivaCal = date('Y-m-d', strtotime('+3 months +1 day'));
                         <option value="">-- Elige especialidad --</option>
                         <?php foreach ($especialidades as $esp): ?>
                             <option value="<?= (int) $esp['id_especialidad'] ?>">
-                                <?= htmlspecialchars($esp['nombre_especialidad']) ?>
+                                <?= htmlspecialchars($esp['nombre_especialidad']) ?> — Precio: $<?= number_format((float) ($esp['costo_consulta'] ?? 0), 2)?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -99,7 +99,7 @@ $fechaMaxExclusivaCal = date('Y-m-d', strtotime('+3 months +1 day'));
 
             <!-- Paso 3: Calendario interactivo -->
             <div class="cita-campo">
-                <label>3. Selecciona fecha en el calendario (días bloqueados fuera de política)</label>
+                <label>3. Selecciona fecha en el calendario</label>
                 <div id="calendarioCitas"></div>
             </div>
 

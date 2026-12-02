@@ -74,10 +74,10 @@ unset($_SESSION['registro_error']);
                                 <label for="espe" class="agplabel">Especialidad</label>
                                 <div class="agpinput-group" style="margin-top: 10px;">
                                     <select name="espe" id="espe">
-                                        <option value="1">Medicina General</option>
-                                        <option value="2">Pediatría</option>
-                                        <option value="3">Cardiología</option>
-                                        <option value="4">Ginecología</option>
+                                        <option value="1002">Medicina General</option>
+                                        <option value="1003">Pediatría</option>
+                                        <option value="1004">Cardiología</option>
+                                        <option value="1005">Ginecología</option>
                                     </select>
                                 </div>
                             </div>
@@ -100,6 +100,24 @@ unset($_SESSION['registro_error']);
                         <div id="divHorario" class="input_box" style="display: none;">
                             <input type="text" id="horario" class="input-field" name="horario">
                             <label for="horario" class="label">Horario Laboral</label>
+                            <i class='bx bx-time icon'></i>
+                        </div>
+
+                        <div id="divDias" class="input_box" style="display: none;">
+                            <input type="text" id="dias_laborales" class="input-field" name="dias_laborales">
+                            <label for="dias_laborales" class="label">Dias laborales</label>
+                            <i class='bx bx-time icon'></i>
+                        </div>
+
+                        <div id="divEntrada" class="input_box" style="display: none;">
+                            <input type="time" id="hora_entrada" class="input-field" name="hora_entrada">
+                            <label for="hora_entrada" class="label">Hora de Entrada</label>
+                            <i class='bx bx-time icon'></i>
+                        </div>
+
+                        <div id="divSalida" class="input_box" style="display: none;">
+                            <input type="time" id="hora_salida" class="input-field" name="hora_salida">
+                            <label for="hora_salida" class="label">Hora de Salida</label>
                             <i class='bx bx-time icon'></i>
                         </div>
 
@@ -193,6 +211,9 @@ unset($_SESSION['registro_error']);
                             mostrarCampo("rol", "divConsultorio", "consultorio", ["Doctor"]);
 
                             mostrarCampo("rol", "divHorario", "horario", ["Doctor", "Administrador", "Recepcionista"]);
+                            mostrarCampo("rol", "divEntrada", "hora_entrada", ["Doctor", "Administrador", "Recepcionista"]);
+                            mostrarCampo("rol", "divSalida", "hora_salida", ["Doctor", "Administrador", "Recepcionista"]);
+                            mostrarCampo("rol", "divDias", "dias_laborales", ["Doctor", "Administrador", "Recepcionista"]);
                             mostrarCampo("rol", "divNivelAdmin", "nivel_acceso", ["Administrador"]);
                         </script>
 

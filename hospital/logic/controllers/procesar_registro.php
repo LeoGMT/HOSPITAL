@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// Plantilla de lectura desde $_POST (ajusta las claves si cambias el atributo "name" en registro.php)
+// Plantilla de lectura desde los "name" en registro.php
 $datosFormulario = [
     'ape_paterno'         => trim($_POST['apep'] ?? ''),
     'ape_materno'         => trim($_POST['apem'] ?? ''),
@@ -21,6 +21,9 @@ $datosFormulario = [
     'cedula_profesional'  => trim($_POST['cedula'] ?? ''),
     'consultorio'         => trim($_POST['consultorio'] ?? ''),
     'horario_lab'         => trim($_POST['horario'] ?? ''),
+    'hora_entrada'         => trim($_POST['hora_entrada'] ?? ''),
+    'hora_salida'         => trim($_POST['hora_salida'] ?? ''),
+    'dias_laborales'         => trim($_POST['dias_laborales'] ?? ''),
     'nivel_acceso'        => trim($_POST['nivel_acceso'] ?? ''),
     'sexo'                => trim($_POST['sexo'] ?? ''),
     'tipo_sangre'         => trim($_POST['sangre'] ?? ''),

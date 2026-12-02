@@ -69,6 +69,11 @@ $exitoFlash = getFlash('cita_exito');
                             <p><strong>Motivo:</strong> <?= htmlspecialchars((string) ($cita['motivo_consulta'] ?? 'No especificado')) ?></p>
                             <p><strong>Reembolso estimado al cancelar hoy:</strong> <?= $reembolsoEst ?>% (48h+ = 100%, 24h–47h = 50%, &lt;24h = 0%)</p>
 
+                            <p><strong>Costo de la cita:</strong> $<?= number_format((float) $cita['precio_cita'], 2) ?></p>
+                            <?php if ($cita['estado'] === 'Programada' && $cita['estado_pago'] === 'Pendiente'): ?>
+                                <p><a href="mis_pagos.php" class="MPsave-btn">Ir a pagar cita</a></p>
+                            <?php endif; ?>
+
                             <?php if ($puedeCancelar): ?>
                                 <form action="../logic/controllers/cancelar_cita.php" method="POST" onsubmit="return confirm('¿Seguro que deseas cancelar esta cita? Aplica devolución estimada del <?= $reembolsoEst ?>%.');">
                                     <input type="hidden" name="id_cita" value="<?= (int) $cita['id_cita'] ?>">

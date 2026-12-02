@@ -40,7 +40,7 @@ $avisoAcceso = getFlash('acceso_denegado');
                         <input class="PERFIL-INFO" readonly type="text" value="<?= htmlspecialchars($usuario['ape_paterno']) ?>" name="APELLIDO PATERNO" disabled>
                     </div>
                     <div class="PERFIL-CAJA-INFO">
-                        <input class="PERFIL-INFO" readonly type="text" value="$usuario['ape_marterno']) ?>>" name="APELLIDO MATERNO" disabled>
+                        <input class="PERFIL-INFO" readonly type="text" value="<?= htmlspecialchars($usuario['ape_materno']) ?>" name="APELLIDO MATERNO" disabled>
                     </div>
                     <div class="PERFIL-CAJA-INFO">
                         <input class="PERFIL-INFO" readonly type="text" value="<?= htmlspecialchars((string) ($usuario['id_paciente'] ?? 'N/A')) ?>" name="NUMERO-DE-PACIENTE" disabled>
@@ -51,7 +51,7 @@ $avisoAcceso = getFlash('acceso_denegado');
                     </div>
                     -->
                     <div class="PERFIL-CAJA-INFO">
-                        <input class="PERFIL-INFO" type="text" required value="<?= htmlspecialchars($usuario['correo']) ?>" name="correo" disabled>
+                        <input class="PERFIL-INFO" readonly type="text" required value="<?= htmlspecialchars($usuario['correo']) ?>" name="correo" disabled>
                     </div>
                     <!--
                     <div class="PERFIL-CAJA-INFO">
@@ -62,7 +62,7 @@ $avisoAcceso = getFlash('acceso_denegado');
                         <input class="PERFIL-INFO" readonly type="text" value="<?= htmlspecialchars($usuario['rol']) ?>" name="ROL" disabled>
                     </div>
                     <div class="PERFIL-CAJA-INFO">
-                        <input class="PERFIL-INFO" type="password" required placeholder="<?php echo "Contrasena actual: ", $user_pass?>" name="password" disabled>
+                        <input class="PERFIL-INFO" type="password" required placeholder="<?php echo "Contrasena actual: ", $usuario?>" name="password" disabled>
                     </div>
                     <div class="PERFIL-CAJA-INFO">
                         <input class="PERFIL-INFO" type="password" required placeholder="Confirmar contrasena" name="confirm_password" disabled>

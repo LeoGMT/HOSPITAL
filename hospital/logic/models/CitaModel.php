@@ -13,7 +13,7 @@ class CitaModel
 
     public function obtenerEspecialidades(): array
     {
-        $stmt = $this->db->query("SELECT id_especialidad, nombre_especialidad, descripcion FROM dbo.vw_especialidades_activas ORDER BY nombre_especialidad");
+        $stmt = $this->db->query("SELECT id_especialidad, nombre_especialidad, descripcion , costo_consulta FROM dbo.vw_especialidades_activas ORDER BY nombre_especialidad");
         return $stmt->fetchAll();
     }
 
@@ -128,5 +128,20 @@ class CitaModel
 
         $fila = $stmt->fetch();
         return isset($fila['porcentaje_reembolso']) ? (int) $fila['porcentaje_reembolso'] : 0;
+    }
+
+    public function cancelarCitaPacienteDetalle(int $idCita, int $idPaciente): array
+    {
+        $sql = "EXEC dbo.sp_cancelar_cita_paciente
+                    @id_cita     = :id_cita,
+                    @id_paciente = :id_paciente";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':id_cita', $idCita, PDO::PARAM_INT);
+        $stmt->bindValue(':id_paciente', $idPaciente, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $fila = $stmt->fetch();
+        return $fila ?: ['porcentaje_reembolso' => 0, 'monto_reembolsado' => 0];
     }
 }

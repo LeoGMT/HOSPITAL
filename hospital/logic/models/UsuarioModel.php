@@ -34,6 +34,9 @@ class UsuarioModel
                     @correo              = :correo,
                     @contrasena_hash     = :contrasena_hash,
                     @horario_lab         = :horario_lab,
+                    @hora_entrada         = :hora_entrada,
+                    @hora_salida         = :hora_salida,
+                    @dias_laborales         = :dias_laborales,
                     @nivel_acceso        = :nivel_acceso,
                     @id_especialidad     = :id_especialidad,
                     @cedula_profesional  = :cedula_profesional,
@@ -58,6 +61,9 @@ class UsuarioModel
         $stmt->bindValue(':contrasena_hash', $hashPassword, PDO::PARAM_STR);
 
         $stmt->bindValue(':horario_lab', $datos['horario_lab'] ?? null, PDO::PARAM_STR);
+        $stmt->bindValue(':hora_entrada', $datos['hora_entrada'], PDO::PARAM_STR);
+        $stmt->bindValue(':hora_salida', $datos['hora_salida'], PDO::PARAM_STR);
+        $stmt->bindValue(':dias_laborales', $datos['dias_laborales'], PDO::PARAM_STR);
         $stmt->bindValue(':nivel_acceso', $datos['nivel_acceso'] ?? null, PDO::PARAM_STR);
 
         $stmt->bindValue(':id_especialidad', $idEspecialidad, $idEspecialidad !== null ? PDO::PARAM_INT : PDO::PARAM_NULL);

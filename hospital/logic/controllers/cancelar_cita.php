@@ -24,11 +24,13 @@ if ($idPaciente <= 0 || $idCita <= 0) {
 
 try {
     $modelo = new CitaModel();
-    $porcentaje = $modelo->cancelarCitaPaciente($idCita, $idPaciente);
+    $resultado = $modelo->cancelarCitaPacienteDetalle($idCita, $idPaciente);
+    $porcentaje = (int) ($resultado['porcentaje_reembolso'] ?? 0);
+    $montoDevuelto = number_format((float) ($resultado['monto_reembolsado'] ?? 0), 2);
 
     setFlash(
         'cita_exito',
-        "Cita #{$idCita} cancelada. Reembolso aplicable según política de cancelación: {$porcentaje}%."
+        "Cita #{$idCita} cancelada. Porcentaje de devolución: {$porcentaje}% (Monto reembolsado: \${$montoDevuelto})."
     );
     header('Location: ' . BASE_URL . '/views/mis_citas.php');
     exit;

@@ -11,6 +11,9 @@ CREATE OR ALTER PROCEDURE dbo.sp_registrar_usuario
     @contrasena_hash      VARCHAR(255),
     -- Campos de empleado (Doctor, Administrador, Recepcionista)
     @horario_lab          VARCHAR(100) = NULL,
+    @hora_entrada         TIME(0),
+    @hora_salida          TIME(0),
+    @dias_laborales       VARCHAR(60),
     -- Campos de Administrador
     @nivel_acceso         VARCHAR(50)  = NULL,
     -- Campos de Doctor
@@ -80,10 +83,13 @@ BEGIN
         END
         ELSE IF @rol_limpio IN ('Doctor', 'Administrador', 'Recepcionista')
         BEGIN
-            INSERT INTO empleados (id_usuario, horario_lab, tipo_empleado)
+            INSERT INTO empleados (id_usuario, horario_lab, hora_entrada, hora_salida, dias_laborales, tipo_empleado)
             VALUES (
                 @id_usuario_creado,
                 NULLIF(LTRIM(RTRIM(@horario_lab)), ''),
+                @hora_entrada,
+                @hora_salida,
+                @dias_laborales,
                 @rol_limpio
             );
 

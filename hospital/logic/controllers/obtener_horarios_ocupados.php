@@ -22,7 +22,25 @@ if ($idDoctor <= 0) {
 try {
     $modelo = new CitaModel();
     $ocupados = $modelo->obtenerHorariosOcupados($idDoctor, $start, $end);
-    echo json_encode(['ocupados' => $ocupados]);
+
+    $db = obtenerConexion();
+    $stmtJornada = $db->prepare("
+        SELECT TOP 1
+            CONVERT(varchar(5), emp.hora_entrada, 108) AS hora_entrada,
+            CONVERT(varchar(5), emp.hora_salida, 108) AS hora_salida
+        FROM doctor d
+        INNER JOIN empleados emp ON d.num_empleado = emp.num_empleado
+        WHERE d.id_doctor = :id_doctor
+    ");
+    $stmtJornada->bindValue(':id_doctor', $idDoctor, PDO::PARAM_INT);
+    $stmtJornada->execute();
+    $jornada = $stmtJornada->fetch() ?: ['hora_entrada' => '08:00', 'hora_salida' => '16:00'];
+
+    echo json_encode([
+        'ocupados'     => $ocupados,
+        'hora_entrada' => $jornada['hora_entrada'],
+        'hora_salida'  => $jornada['hora_salida'],
+    ]);
 } catch (Throwable $e) {
     http_response_code(500);
     echo json_encode(['error' => 'No fue posible cargar la disponibilidad del doctor']);
