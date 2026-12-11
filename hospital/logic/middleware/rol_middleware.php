@@ -5,8 +5,8 @@ require_once __DIR__ . '/../functions/sesion_functions.php';
 require_once __DIR__ . '/auth_middleware.php';
 
 /**
- * Verifica que el usuario esté autenticado y pertenezca a alguno de los roles permitidos.
- * Si no tiene permiso, lo redirige a su propio dashboard con aviso.
+ * Verifica que el usuario es autenticado y pertenezca a alguno de los roles permitidos.
+ * Si no tiene permiso, lo redirige a su propio inicio con aviso.
  *
  * @param string[] $rolesPermitidos
  */

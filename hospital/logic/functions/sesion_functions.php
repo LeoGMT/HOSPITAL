@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../config/config.php';
 
 /**
- * Inicia la sesión de forma segura si aún no está activa.
+ * Inicia la sesión de forma segura si aun no esta activa
  */
 function iniciarSesionSegura(): void
 {
@@ -13,7 +13,7 @@ function iniciarSesionSegura(): void
 }
 
 /**
- * Indica si existe un usuario autenticado en la sesión actual.
+ * Indica si existe un usuario autenticado actual
  */
 function estaAutenticado(): bool
 {
@@ -22,7 +22,7 @@ function estaAutenticado(): bool
 }
 
 /**
- * Devuelve el arreglo de datos del usuario en sesión o null si no ha iniciado sesión.
+ * Devuelve el arreglo de datos del usuario activo o null si no ha iniciado
  */
 function obtenerUsuarioSesion(): ?array
 {
@@ -31,7 +31,7 @@ function obtenerUsuarioSesion(): ?array
 }
 
 /**
- * Devuelve el rol del usuario actual (ej. 'Paciente', 'Doctor', 'Administrador', 'Recepcionista').
+ * Devuelve el rol del usuario actual
  */
 function obtenerRolActual(): ?string
 {
@@ -53,7 +53,7 @@ function tieneRol(array $rolesPermitidos): bool
 }
 
 /**
- * Devuelve la ruta del dashboard correspondiente a un rol.
+ * Devuelve la ruta de inicio dependeiendo al rol.
  */
 function obtenerRutaDashboardPorRol(?string $rol): string
 {
@@ -67,7 +67,7 @@ function obtenerRutaDashboardPorRol(?string $rol): string
 }
 
 /**
- * Guarda un mensaje flash en sesión.
+ * Guarda un mensaje flash en sesion
  */
 function setFlash(string $clave, string $mensaje): void
 {
@@ -76,7 +76,7 @@ function setFlash(string $clave, string $mensaje): void
 }
 
 /**
- * Obtiene y limpia un mensaje flash de sesión.
+ * Obtiene y limpia un mensaje flash de sesion
  */
 function getFlash(string $clave): ?string
 {
@@ -91,7 +91,7 @@ function getFlash(string $clave): ?string
 }
 
 /**
- * Cierra la sesión por completo y limpia cookies de sesión si existen.
+ * Cierra la sesion por completo y limpia cookies si existen
  */
 function cerrarSesionUsuario(): void
 {

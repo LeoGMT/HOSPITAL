@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Trigger: impide modificar fecha/hora de una cita existente (no se permiten reagendaciones)
+-- bloquear modificar fecha/hora de una cita existente
 CREATE OR ALTER TRIGGER dbo.trg_cita_no_reagendar
 ON cita
 AFTER UPDATE

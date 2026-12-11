@@ -12,7 +12,7 @@ class PagoModel
     }
 
     /**
-     * Obtiene las citas del paciente que tienen pago pendiente y siguen vigentes (< 8 horas).
+     * obteer las citas del paciente que tienen pago pendiente y siguen vigentes (< 8 horas).
      */
     public function obtenerCitasPendientesPago(int $idPaciente): array
     {
@@ -47,7 +47,7 @@ class PagoModel
     }
 
     /**
-     * Registra el pago de una cita ejecutando dbo.sp_pagar_cita.
+     * Registrar el pago de una cita
      */
     public function pagarCita(int $idCita, int $idPaciente, int $idUsuario): array
     {
@@ -67,7 +67,7 @@ class PagoModel
     }
 
     /**
-     * Obtiene el historial de pagos y reembolsos de citas del paciente.
+     * Obtiene el historial de pagos y reembolso del paciente.
      */
     public function obtenerHistorialPagosPaciente(int $idPaciente): array
     {

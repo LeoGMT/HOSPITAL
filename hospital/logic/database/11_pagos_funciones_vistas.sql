@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Función: obtiene el monto a pagar de una cita (precio del servicio si existe, o costo_consulta de la especialidad)
+-- obtiener el monto a pagar de una cita
 CREATE OR ALTER FUNCTION dbo.fn_obtener_monto_cita (@id_cita INT)
 RETURNS DECIMAL(12, 2)
 AS
@@ -19,7 +19,7 @@ BEGIN
 END;
 GO
 
--- Vista: historial unificado de pagos y reembolsos de citas del paciente
+-- Vista del historial de pagos y reembolsos de citas del paciente
 CREATE OR ALTER VIEW dbo.vw_pagos_citas_paciente
 AS
 SELECT

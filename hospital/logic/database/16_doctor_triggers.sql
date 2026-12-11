@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Trigger: impide que un doctor modifique datos sensibles (num_empleado, cedula_profesional, id_especialidad, id_usuario)
+-- impidor que un doctor modifique datos sensibles
 CREATE OR ALTER TRIGGER dbo.trg_doctor_proteger_datos_sensibles
 ON doctor
 AFTER UPDATE

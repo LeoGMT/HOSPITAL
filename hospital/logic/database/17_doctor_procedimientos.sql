@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- 1. Actualiza sp_crear_cita para validar la jornada del doctor
+-- Actualizacion de sp_crear_cita para validar la jornada del doctor
 CREATE OR ALTER PROCEDURE dbo.sp_crear_cita
     @id_paciente     INT,
     @id_doctor       INT,
@@ -109,7 +109,7 @@ BEGIN
 END;
 GO
 
--- 2. Actualiza datos no sensibles del doctor (teléfono, consultorio, horario laboral)
+-- Actualizacion de datos no sensibles del doctor
 CREATE OR ALTER PROCEDURE dbo.sp_actualizar_perfil_doctor
     @id_doctor    INT,
     @id_usuario   INT,
@@ -169,7 +169,7 @@ BEGIN
 END;
 GO
 
--- 3. Marca una cita como Completada únicamente dentro de su ventana de 30 minutos
+-- Marcar una cita como Completada dentro de sud 30 minutos
 CREATE OR ALTER PROCEDURE dbo.sp_completar_cita_doctor
     @id_cita   INT,
     @id_doctor INT
@@ -217,7 +217,7 @@ BEGIN
 END;
 GO
 
--- 4. Solicita cancelación de cita a un recepcionista activo en su horario laboral
+-- Solicitar cancelacion de cita a un recepcionista activo en su horario laboral
 CREATE OR ALTER PROCEDURE dbo.sp_solicitar_cancelacion_cita_doctor
     @id_cita      INT,
     @id_doctor    INT,
@@ -257,7 +257,7 @@ BEGIN
         )
             THROW 54010, 'Ya existe una petición de cancelación pendiente de revisión para esta cita.', 1;
 
-        -- Busca recepcionista activo en su horario laboral actual
+        -- Busca recepcionista activo
         SELECT TOP 1 @id_rec_en_turno = r.id_recepcionista
         FROM recepcionista r
         INNER JOIN usuario u ON r.id_usuario = u.id_usuario
@@ -292,8 +292,8 @@ BEGIN
 END;
 GO
 
--- 5. Procedimiento preparado para Recepcionista: aprueba o rechaza solicitud de cancelación
--- Al aprobar: cancela la cita y reembolsa 100% del costo de la consulta al paciente
+-- Procedimiento para Recepcionista: aprueba o rechaza solicitud de cancelacion
+-- Al aprobar: cancela la cita y reembolsa 100% del costo de la consulta al paciente  pendiente
 CREATE OR ALTER PROCEDURE dbo.sp_resolver_solicitud_cancelacion_recepcion
     @id_solicitud   INT,
     @id_recepcionista INT,
@@ -348,7 +348,7 @@ BEGIN
                 WHERE id_cita = @id_cita
                   AND estado_pago = 'Completado';
 
-                -- Si no existía fila completada pero sí estaba marcada como Pagado, registra reembolso
+                -- Si no estaba completada pero estaba estaba marcada como Pagado, registra reembolso
                 IF @@ROWCOUNT = 0 AND @monto_consulta > 0
                 BEGIN
                     INSERT INTO pago_de_med_serv (

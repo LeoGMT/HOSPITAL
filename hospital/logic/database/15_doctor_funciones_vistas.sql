@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Función: verifica si una hora de inicio (30 min) cae dentro de la jornada del doctor
+-- verificae si una hora de inicio (30 min) cae dentro de la jornada del doctor
 CREATE OR ALTER FUNCTION dbo.fn_cita_en_jornada_doctor (
     @id_doctor INT,
     @hora_cita TIME(0)
@@ -34,7 +34,7 @@ BEGIN
 END;
 GO
 
--- Función: verifica si la hora actual está dentro de la ventana de 30 min de una cita
+-- verificar si la hora actual eata dentro de los 30 min de una cita
 CREATE OR ALTER FUNCTION dbo.fn_cita_en_ventana_completar (
     @fecha_cita DATE,
     @hora_cita  TIME(0)
@@ -56,7 +56,7 @@ BEGIN
 END;
 GO
 
--- Vista: perfil del doctor (sin exponer datos internos bloqueados para edición libre)
+-- Vista de perfil del doctor
 CREATE OR ALTER VIEW dbo.vw_perfil_doctor
 AS
 SELECT
@@ -84,7 +84,7 @@ INNER JOIN especialidad e ON d.id_especialidad = e.id_especialidad
 LEFT JOIN empleados emp ON d.num_empleado = emp.num_empleado;
 GO
 
--- Vista: citas del doctor con estado de solicitud de cancelación y ventana de 30 min
+-- Vista de citas del doctor con estado de solicitud de cancelacion y ventana de 30 min
 CREATE OR ALTER VIEW dbo.vw_citas_doctor
 AS
 SELECT

@@ -252,7 +252,3 @@ ADD CONSTRAINT fk_doctor_especialidad FOREIGN KEY (id_especialidad)
 
 ALTER TABLE paciente
 DROP COLUMN domicilio;
-/*```[cite: 1]
-
-* Al insertar en `usuario`, ahora deberás pasar `id_tipo_rol` (por ejemplo, consultando primero `SELECT id_tipo_rol FROM Tipo_rol WHERE nombre_rol = ?`).
-* Para consultar paciente y doctor de una receta médica, basta hacer `JOIN cita ON receta_medica.id_cita = cita.id_cita` y unir desde ahí con `paciente` y `doctor`[cite: 1].

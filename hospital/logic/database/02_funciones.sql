@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Función: obtiene id_tipo_rol a partir del nombre del rol (devuelve NULL si no existe o está inactivo)
+-- obtener id_tipo_rol a partir del nombre del rol
 CREATE OR ALTER FUNCTION dbo.fn_obtener_id_rol (@nombre_rol VARCHAR(50))
 RETURNS INT
 AS
@@ -17,7 +17,7 @@ BEGIN
 END;
 GO
 
--- Función: verifica si un correo ya está registrado (1 = existe, 0 = disponible)
+-- verificar si un correo ya esta registrado (1 = existe, 0 = disponible)
 CREATE OR ALTER FUNCTION dbo.fn_correo_existe (@correo VARCHAR(100))
 RETURNS BIT
 AS
@@ -33,7 +33,7 @@ BEGIN
 END;
 GO
 
--- Función: verifica si una cédula profesional ya está registrada (1 = existe, 0 = disponible)
+-- verificar si una cedula profesional ya esta registrada (1 = existe, 0 = disponible)
 CREATE OR ALTER FUNCTION dbo.fn_cedula_existe (@cedula VARCHAR(50))
 RETURNS BIT
 AS

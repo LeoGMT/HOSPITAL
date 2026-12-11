@@ -83,7 +83,7 @@ $exitoFlash = getFlash('doctor_exito');
 
                             <?php if ($esActiva): ?>
                                 <div class="DC-acciones">
-                                    <!-- Botón 1: Marcar como completada (solo dentro de la media hora de la cita) -->
+                                    <!-- Boton para Marcar como completada en horario de cita -->
                                     <form action="../logic/controllers/completar_cita_doctor.php" method="POST" style="display:inline;">
                                         <input type="hidden" name="id_cita" value="<?= (int) $cita['id_cita'] ?>">
                                         <button type="submit" class="MPsave-btn" <?= $enVentana ? '' : 'disabled title="Solo disponible durante la ventana de 30 minutos de la cita"' ?>>
@@ -91,7 +91,7 @@ $exitoFlash = getFlash('doctor_exito');
                                         </button>
                                     </form>
 
-                                    <!-- Botón 2: Petición de cancelación (disponible en cualquier momento mientras esté activa) -->
+                                    <!-- Petición de cancelacion  -->
                                     <?php if (!$solPendiente): ?>
                                         <form action="../logic/controllers/solicitar_cancelacion_doctor.php" method="POST" class="DC-form-cancela">
                                             <input type="hidden" name="id_cita" value="<?= (int) $cita['id_cita'] ?>">

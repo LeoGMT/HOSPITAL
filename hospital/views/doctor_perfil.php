@@ -43,7 +43,7 @@ $exitoFlash = getFlash('doctor_exito');
 
         <?php if ($perfil): ?>
             <div class="DP-card">
-                <h3>Datos sensibles (solo lectura)</h3>
+                <h3>Datos</h3>
                 <p><strong>Nombre:</strong> <?= htmlspecialchars($perfil['nombre'] . ' ' . $perfil['ape_paterno'] . ' ' . ($perfil['ape_materno'] ?? '')) ?></p>
                 <p><strong>Número de empleado:</strong> <input type="text" readonly value="<?= htmlspecialchars((string) $perfil['num_empleado']) ?>"></p>
                 <p><strong>Cédula profesional:</strong> <input type="text" readonly value="<?= htmlspecialchars((string) $perfil['cedula_profesional']) ?>"></p>
@@ -51,7 +51,7 @@ $exitoFlash = getFlash('doctor_exito');
 
                 <hr style="margin: 18px 0;">
 
-                <h3>Datos editables y jornada de trabajo</h3>
+                <h3>Datos editables??</h3>
                 <form action="../logic/controllers/actualizar_perfil_doctor.php" method="POST">
                     <p>
                         <label><strong>Teléfono:</strong></label>

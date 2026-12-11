@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Procedimiento: registra el prepago de una cita dentro de las 8 horas permitidas
+-- registrar el prepago de una cita dentro de las 8 horas permitidas
 CREATE OR ALTER PROCEDURE dbo.sp_pagar_cita
     @id_cita     INT,
     @id_paciente INT,
@@ -20,7 +20,7 @@ BEGIN
     BEGIN TRY
         BEGIN TRANSACTION;
 
-        -- Ejecuta vencimiento de 8h y no asistencias antes de validar
+        -- vencimiento de 8h y no asistencias antes de validar
         EXEC dbo.sp_aplicar_politicas_automaticas_citas;
 
         SELECT
@@ -56,7 +56,7 @@ BEGIN
             THROW 53006, 'No se pudo determinar un monto válido para la cita.', 1;
 
         -- Al insertar en pago_de_med_serv con estado 'Completado',
-        -- trg_sincronizar_estado_pago_cita actualiza automáticamente cita.estado_pago = 'Pagado' y cita.estado = 'Confirmada'
+        -- trg_sincronizar_estado_pago_cita actualiza el cita.estado_pago = 'Pagado' y cita.estado = 'Confirmada'
         INSERT INTO pago_de_med_serv (
             id_paciente, id_venta, id_cita, id_usuario,
             fecha_pago, estado_pago, monto, monto_reembolsado
@@ -88,11 +88,12 @@ BEGIN
 END;
 GO
 
--- Actualización de cancelación: sincroniza reembolso en pago_de_med_serv y cita
+-- reembolso en pago_de_med_serv y cita por cancelacr
 CREATE OR ALTER PROCEDURE dbo.sp_cancelar_cita_paciente
     @id_cita              INT,
     @id_paciente          INT,
     @porcentaje_reembolso INT OUTPUT
+    --
 AS
 BEGIN
     SET NOCOUNT ON;

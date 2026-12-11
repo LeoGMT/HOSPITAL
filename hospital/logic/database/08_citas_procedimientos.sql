@@ -1,13 +1,13 @@
 USE HOSPITAL;
 GO
 
--- Procedimiento: actualiza estados automáticos de política (prepago vencido > 8h y no asistencia)
+-- actualizacion de estados auromaticamentesolo prepago vencido y no asistencia)
 CREATE OR ALTER PROCEDURE dbo.sp_aplicar_politicas_automaticas_citas
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    -- 1. Cita prepago sin confirmar tras 8 horas -> Cancelada
+    -- 1. Cancealr cita prepago sin confirmar tras 8 horas
     UPDATE cita
     SET
         estado = 'Cancelada',
@@ -17,7 +17,7 @@ BEGIN
       AND estado_pago = 'Pendiente'
       AND DATEDIFF(HOUR, fecha_solicitud, GETDATE()) >= 8;
 
-    -- 2. Cita confirmada que ya pasó su hora programada y no fue completada -> No asistio
+    -- 2. No asistio y pasaron 8hrs y no fue cancelada
     UPDATE cita
     SET
         estado = 'No asistio'
@@ -29,7 +29,7 @@ BEGIN
 END;
 GO
 
--- Procedimiento: crea una nueva cita validando todas las reglas de negocio
+-- crear una nueva cita validando todas las reglas
 CREATE OR ALTER PROCEDURE dbo.sp_crear_cita
     @id_paciente     INT,
     @id_doctor       INT,
@@ -59,15 +59,15 @@ BEGIN
             DATEPART(HOUR, @hora_cita), DATEPART(MINUTE, @hora_cita), DATEPART(SECOND, @hora_cita), 0
         );
 
-        -- No fecha/hora pasada
+        -- bloquear fecha/hora pasada
         IF @fecha_hora_cita <= @ahora
             THROW 52001, 'No se puede solicitar una cita con fecha u hora pasada.', 1;
 
-        -- Mínimo 48 horas de anticipación (no hay citas de hoy para hoy)
+        -- 48 horas de anticipaciin minimo
         IF @fecha_hora_cita < @min_permitido
             THROW 52002, 'La cita debe agendarse con al menos 48 horas de anticipación.', 1;
 
-        -- Máximo 3 meses de anticipación
+        -- Mmximo 3 meses de anticipacion
         IF @fecha_hora_cita > @max_permitido
             THROW 52003, 'La cita no puede agendarse con más de 3 meses de anticipación.', 1;
 
@@ -80,7 +80,7 @@ BEGIN
         IF NOT EXISTS (SELECT 1 FROM paciente WHERE id_paciente = @id_paciente)
             THROW 52005, 'El paciente indicado no existe.', 1;
 
-        -- Verificar que el doctor exista y esté activo
+        -- Verificar que el doctor exista y este activo
         IF NOT EXISTS (
             SELECT 1
             FROM doctor d
@@ -104,7 +104,7 @@ BEGIN
         )
             THROW 52008, 'Ese horario ya está ocupado para el doctor seleccionado.', 1;
 
-        -- Validar servicio si se envía
+        -- Validar servicio
         IF @id_servicio IS NOT NULL
         BEGIN
             IF NOT EXISTS (SELECT 1 FROM servicios WHERE id_servicio = @id_servicio AND estado = 'Activo')
@@ -141,7 +141,7 @@ BEGIN
 END;
 GO
 
--- Procedimiento: cancela una cita del paciente y calcula el porcentaje de devolución
+-- cancelar una cita del paciente y calcula el porcentaje de devolucion
 CREATE OR ALTER PROCEDURE dbo.sp_cancelar_cita_paciente
     @id_cita              INT,
     @id_paciente          INT,

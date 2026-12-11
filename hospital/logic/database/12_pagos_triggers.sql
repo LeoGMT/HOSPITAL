@@ -11,7 +11,7 @@ BEGIN
     IF TRIGGER_NESTLEVEL() > 1
         RETURN;
 
-    -- Sincroniza cita.estado_pago y confirma la cita si el pago pasa a 'Completado'
+    -- cambia cita.estado_pago y confirma la cita si el pago pasa a 'Completado'
     UPDATE c
     SET
         c.estado_pago = CASE i.estado_pago

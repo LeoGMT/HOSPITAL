@@ -1,0 +1,269 @@
+
+========== REGISTRO 01 ==========
+
+Apellido Paterno: Montiel
+Apellido Materno: Salgado
+Teléfono: 5512347801
+Cédula profesional: 58392174
+Consultorio: Consultorio: 101
+Hora de entrada: 08:00
+Hora de salida: 16:00
+Correo electrónico: montiel.salgado01@example.com
+Contraseña: M0ntiel#2026A
+
+
+========== REGISTRO 02 ==========
+
+Apellido Paterno: Valdez
+Apellido Materno: Carrillo
+Teléfono: 5587651204
+Cédula profesional: 72941683
+Consultorio: Consultorio Médico 202
+Hora de entrada: 09:00
+Hora de salida: 17:00
+Correo electrónico: valdez.carrillo02@example.com
+Contraseña: V4ldez!2026B
+
+
+========== REGISTRO 03 ==========
+
+Apellido Paterno: Castañeda
+Apellido Materno: Robles
+Teléfono: 5543210987
+Cédula profesional: 16482739
+Consultorio: Consultorio Médico 303
+Hora de entrada: 07:30
+Hora de salida: 15:30
+Correo electrónico: castaneda.robles03@example.com
+Contraseña: C4st#2026Rob
+
+
+========== REGISTRO 04 ==========
+
+Apellido Paterno: Mendoza
+Apellido Materno: Pacheco
+Teléfono: 5598762341
+Cédula profesional: 93517264
+Consultorio: Consultorio Médico 104
+Hora de entrada: 10:00
+Hora de salida: 18:00
+Correo electrónico: mendoza.pacheco04@example.com
+Contraseña: M3nd!2026Pach
+
+
+========== REGISTRO 05 ==========
+
+Apellido Paterno: Fuentes
+Apellido Materno: Beltrán
+Teléfono: 5524681357
+Cédula profesional: 48169327
+Consultorio: Consultorio Médico 205
+Hora de entrada: 08:30
+Hora de salida: 16:30
+Correo electrónico: fuentes.beltran05@example.com
+Contraseña: Fu3ntes#2026
+
+
+========== REGISTRO 06 ==========
+
+Apellido Paterno: Navarro
+Apellido Materno: Esquivel
+Teléfono: 5575318642
+Cédula profesional: 27654891
+Consultorio: Consultorio Médico 306
+Hora de entrada: 07:00
+Hora de salida: 15:00
+Correo electrónico: navarro.esquivel06@example.com
+Contraseña: N4v#2026Esq
+
+
+========== REGISTRO 07 ==========
+
+Apellido Paterno: Cabrera
+Apellido Materno: Zamora
+Teléfono: 5531976428
+Cédula profesional: 81372945
+Consultorio: Consultorio Médico 107
+Hora de entrada: 09:30
+Hora de salida: 17:30
+Correo electrónico: cabrera.zamora07@example.com
+Contraseña: C4brera!2026Z
+
+
+========== REGISTRO 08 ==========
+
+Apellido Paterno: Ortega
+Apellido Materno: Villalobos
+Teléfono: 5568421930
+Cédula profesional: 64219583
+Consultorio: Consultorio Médico 208
+Hora de entrada: 08:00
+Hora de salida: 14:00
+Correo electrónico: ortega.villalobos08@example.com
+Contraseña: Ort3ga#2026V
+
+
+========== REGISTRO 09 ==========
+
+Apellido Paterno: Rentería
+Apellido Materno: Solís
+Teléfono: 5559182736
+Cédula profesional: 39726148
+Consultorio: Consultorio Médico 309
+Hora de entrada: 11:00
+Hora de salida: 19:00
+Correo electrónico: renteria.solis09@example.com
+Contraseña: R3nt!2026Sol
+
+
+========== REGISTRO 10 ==========
+
+Apellido Paterno: Galindo
+Apellido Materno: Treviño
+Teléfono: 5546829173
+Cédula profesional: 52837416
+Consultorio: Consultorio Médico 110
+Hora de entrada: 07:30
+Hora de salida: 16:00
+Correo electrónico: galindo.trevino10@example.com
+Contraseña: G4lindo#2026T
+
+
+========== REGISTRO 11 ==========
+
+Apellido Paterno: Aguilar
+Apellido Materno: Benítez
+Teléfono: 5518273640
+Sexo: Masculino
+Tipo de sangre: O+
+Teléfono de emergencia: 5582937461
+Nombre de contacto de emergencia: Roberto
+Fecha de nacimiento: 14/03/1988
+Correo electrónico: aguilar.benitez11@example.com
+Contraseña: Agui#2026Rob11
+
+
+========== REGISTRO 12 ==========
+
+Apellido Paterno: Contreras
+Apellido Materno: Meza
+Teléfono: 5573628194
+Sexo: Femenino
+Tipo de sangre: A+
+Teléfono de emergencia: 5548172936
+Nombre de contacto de emergencia: Mariana
+Fecha de nacimiento: 22/07/1992
+Correo electrónico: contreras.meza12@example.com
+Contraseña: C0ntreras!92M
+
+
+========== REGISTRO 13 ==========
+
+Apellido Paterno: Escobar
+Apellido Materno: Padilla
+Teléfono: 5539182746
+Sexo: Masculino
+Tipo de sangre: B+
+Teléfono de emergencia: 5591628374
+Nombre de contacto de emergencia: Fernando
+Fecha de nacimiento: 09/11/1985
+Correo electrónico: escobar.padilla13@example.com
+Contraseña: Esc0bar#85F
+
+
+========== REGISTRO 14 ==========
+
+Apellido Paterno: Miranda
+Apellido Materno: Cárdenas
+Teléfono: 5562918374
+Sexo: Femenino
+Tipo de sangre: AB+
+Teléfono de emergencia: 5527381946
+Nombre de contacto de emergencia: Gabriela
+Fecha de nacimiento: 17/05/1995
+Correo electrónico: miranda.cardenas14@example.com
+Contraseña: Mir4nda!95G
+
+
+========== REGISTRO 15 ==========
+
+Apellido Paterno: Acosta
+Apellido Materno: Peralta
+Teléfono: 5547391826
+Sexo: Masculino
+Tipo de sangre: O-
+Teléfono de emergencia: 5571829364
+Nombre de contacto de emergencia: Alejandro
+Fecha de nacimiento: 03/12/1990
+Correo electrónico: acosta.peralta15@example.com
+Contraseña: Ac0sta#90A
+
+
+========== REGISTRO 16 ==========
+
+Apellido Paterno: Domínguez
+Apellido Materno: Ibarra
+Teléfono: 5591837264
+Sexo: Femenino
+Tipo de sangre: A-
+Teléfono de emergencia: 5536271948
+Nombre de contacto de emergencia: Patricia
+Fecha de nacimiento: 28/09/1987
+Correo electrónico: dominguez.ibarra16@example.com
+Contraseña: D0minguez!87P
+
+
+========== REGISTRO 17 ==========
+
+Apellido Paterno: Salinas
+Apellido Materno: Lozano
+Teléfono: 5528374619
+Sexo: Masculino
+Tipo de sangre: B-
+Teléfono de emergencia: 5584619273
+Nombre de contacto de emergencia: Eduardo
+Fecha de nacimiento: 11/02/1993
+Correo electrónico: salinas.lozano17@example.com
+Contraseña: Sal1nas#93E
+
+
+========== REGISTRO 18 ==========
+
+Apellido Paterno: Vázquez
+Apellido Materno: Ocampo
+Teléfono: 5581726394
+Sexo: Femenino
+Tipo de sangre: AB-
+Teléfono de emergencia: 5542938176
+Nombre de contacto de emergencia: Claudia
+Fecha de nacimiento: 06/06/1989
+Correo electrónico: vazquez.ocampo18@example.com
+Contraseña: Vazqu3z!89C
+
+
+========== REGISTRO 19 ==========
+
+Apellido Paterno: Rojas
+Apellido Materno: Figueroa
+Teléfono: 5556381927
+Sexo: Masculino
+Tipo de sangre: O+
+Teléfono de emergencia: 5592716384
+Nombre de contacto de emergencia: Miguel
+Fecha de nacimiento: 19/01/1996
+Correo electrónico: rojas.figueroa19@example.com
+Contraseña: R0jas#96M
+
+
+========== REGISTRO 20 ==========
+
+Apellido Paterno: Luna
+Apellido Materno: Arellano
+Teléfono: 5574918263
+Sexo: Femenino
+Tipo de sangre: A+
+Teléfono de emergencia: 5529183746
+Nombre de contacto de emergencia: Daniela
+Fecha de nacimiento: 25/10/1991
+Correo electrónico: luna.arellano20@example.com
+Contraseña: Lun4!1991Dan

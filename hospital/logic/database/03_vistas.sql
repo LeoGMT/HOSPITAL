@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Vista para inicio de sesión por correo (Pacientes, Administradores, Recepcionistas y Doctores si usan correo)
+-- Vista para inicio de sesion por correo 
 CREATE OR ALTER VIEW dbo.vw_auth_por_correo
 AS
 SELECT
@@ -32,7 +32,7 @@ LEFT JOIN admin a ON u.id_usuario = a.id_usuario
 LEFT JOIN recepcionista rec ON u.id_usuario = rec.id_usuario;
 GO
 
--- Vista exclusiva para inicio de sesión de doctores mediante cédula profesional
+-- Vista exclusiva para inicio de sesion de doctores mediante cedula profesional
 CREATE OR ALTER VIEW dbo.vw_auth_doctor_cedula
 AS
 SELECT

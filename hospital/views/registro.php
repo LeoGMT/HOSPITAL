@@ -1,6 +1,10 @@
 <?php
 session_start();
 require_once __DIR__ . '/../logic/config/config.php';
+require_once __DIR__ . '/../logic/models/CitaModel.php';
+
+$citaModel = new CitaModel();
+$especialidades = $citaModel->obtenerEspecialidades();
 
 $error = $_SESSION['registro_error'] ?? null;
 unset($_SESSION['registro_error']);
@@ -68,16 +72,21 @@ unset($_SESSION['registro_error']);
                             </div>
                         </div>
 
-                        <!-- Campos exclusivos de Doctor -->
+                        <!-- Campos de Doctor -->
                         <div class="agpform-group">
                             <div id="DivEspe" class="select" style="display: none;">
                                 <label for="espe" class="agplabel">Especialidad</label>
                                 <div class="agpinput-group" style="margin-top: 10px;">
                                     <select name="espe" id="espe">
-                                        <option value="1002">Medicina General</option>
-                                        <option value="1003">Pediatría</option>
-                                        <option value="1004">Cardiología</option>
-                                        <option value="1005">Ginecología</option>
+                                        <option value="">-- Selecciona una especialidad --</option>
+                                        <?php foreach ($especialidades as $esp): ?>
+                                            <option value="<?= (int) $esp['id_especialidad'] ?>">
+                                                <?= htmlspecialchars($esp['nombre_especialidad']) ?>
+                                                <?php if (isset($esp['costo_consulta'])): ?>
+                                                    ($<?= number_format((float) $esp['costo_consulta'], 2) ?>)
+                                                <?php endif; ?>
+                                            </option>
+                                        <?php endforeach; ?>
                                     </select>
                                 </div>
                             </div>
@@ -96,19 +105,19 @@ unset($_SESSION['registro_error']);
                             <i class='bx bx-building icon'></i>
                         </div>
 
-                        <!-- Campos para empleados (Doctor, Administrador, Recepcionista) -->
+                        <!-- Campos para empleados -->
                         <div id="divHorario" class="input_box" style="display: none;">
                             <input type="text" id="horario" class="input-field" name="horario">
                             <label for="horario" class="label">Horario Laboral</label>
                             <i class='bx bx-time icon'></i>
                         </div>
-
+                        
                         <div id="divDias" class="input_box" style="display: none;">
                             <input type="text" id="dias_laborales" class="input-field" name="dias_laborales">
                             <label for="dias_laborales" class="label">Dias laborales</label>
                             <i class='bx bx-time icon'></i>
                         </div>
-
+                                                
                         <div id="divEntrada" class="input_box" style="display: none;">
                             <input type="time" id="hora_entrada" class="input-field" name="hora_entrada">
                             <label for="hora_entrada" class="label">Hora de Entrada</label>
@@ -127,7 +136,7 @@ unset($_SESSION['registro_error']);
                             <i class='bx bx-shield icon'></i>
                         </div>
 
-                        <!-- Campos exclusivos de Paciente -->
+                        <!-- Campos de Paciente -->
                         <div class="agpform-group">
                             <div id="divSexo" class="select" style="display: none;">
                                 <label for="sexo" class="agplabel">Sexo</label>

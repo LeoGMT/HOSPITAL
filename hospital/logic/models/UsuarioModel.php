@@ -12,7 +12,7 @@ class UsuarioModel
     }
 
     /**
-     * Registra un usuario ejecutando el procedimiento almacenado dbo.sp_registrar_usuario.
+     * Registr del un usuario
      *
      * @param array $datos
      * @return int ID del usuario creado
@@ -34,9 +34,9 @@ class UsuarioModel
                     @correo              = :correo,
                     @contrasena_hash     = :contrasena_hash,
                     @horario_lab         = :horario_lab,
-                    @hora_entrada         = :hora_entrada,
+                    @hora_entrada        = :hora_entrada,
                     @hora_salida         = :hora_salida,
-                    @dias_laborales         = :dias_laborales,
+                    @dias_laborales      = :dias_laborales,
                     @nivel_acceso        = :nivel_acceso,
                     @id_especialidad     = :id_especialidad,
                     @cedula_profesional  = :cedula_profesional,
@@ -52,6 +52,30 @@ class UsuarioModel
         $idEspecialidad  = !empty($datos['id_especialidad']) ? (int) $datos['id_especialidad'] : null;
         $fechaNacimiento = !empty($datos['fecha_nacimiento']) ? $datos['fecha_nacimiento'] : null;
 
+        $horaEntrada = $datos['hora_entrada'] ?? null;
+        if (is_string($horaEntrada) && trim($horaEntrada) !== '') {
+            $horaEntrada = trim($horaEntrada);
+            if (strlen($horaEntrada) === 5) {
+                $horaEntrada .= ':00';
+            }
+        } else {
+            $horaEntrada = null;
+        }
+
+        $horaSalida = $datos['hora_salida'] ?? null;
+        if (is_string($horaSalida) && trim($horaSalida) !== '') {
+            $horaSalida = trim($horaSalida);
+            if (strlen($horaSalida) === 5) {
+                $horaSalida .= ':00';
+            }
+        } else {
+            $horaSalida = null;
+        }
+
+        $diasLaborales = isset($datos['dias_laborales']) && trim((string) $datos['dias_laborales']) !== ''
+            ? trim((string) $datos['dias_laborales'])
+            : null;
+
         $stmt->bindValue(':nombre_rol', $datos['rol'], PDO::PARAM_STR);
         $stmt->bindValue(':nombre', $datos['nombre'], PDO::PARAM_STR);
         $stmt->bindValue(':ape_paterno', $datos['ape_paterno'], PDO::PARAM_STR);
@@ -61,9 +85,9 @@ class UsuarioModel
         $stmt->bindValue(':contrasena_hash', $hashPassword, PDO::PARAM_STR);
 
         $stmt->bindValue(':horario_lab', $datos['horario_lab'] ?? null, PDO::PARAM_STR);
-        $stmt->bindValue(':hora_entrada', $datos['hora_entrada'], PDO::PARAM_STR);
-        $stmt->bindValue(':hora_salida', $datos['hora_salida'], PDO::PARAM_STR);
-        $stmt->bindValue(':dias_laborales', $datos['dias_laborales'], PDO::PARAM_STR);
+        $stmt->bindValue(':hora_entrada', $horaEntrada, $horaEntrada !== null ? PDO::PARAM_STR : PDO::PARAM_NULL);
+        $stmt->bindValue(':hora_salida', $horaSalida, $horaSalida !== null ? PDO::PARAM_STR : PDO::PARAM_NULL);
+        $stmt->bindValue(':dias_laborales', $diasLaborales, $diasLaborales !== null ? PDO::PARAM_STR : PDO::PARAM_NULL);
         $stmt->bindValue(':nivel_acceso', $datos['nivel_acceso'] ?? null, PDO::PARAM_STR);
 
         $stmt->bindValue(':id_especialidad', $idEspecialidad, $idEspecialidad !== null ? PDO::PARAM_INT : PDO::PARAM_NULL);
@@ -83,7 +107,7 @@ class UsuarioModel
     }
 
     /**
-     * Busca usuario para inicio de sesión por correo o cédula profesional y verifica la contraseña.
+     * Busca usuario para inicio de sesion por correo o cedula profesional y verifica la contraseña
      *
      * @param string $tipoAcceso 'correo' | 'cedula'
      * @param string $identificador

@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Trigger: normaliza correo y limpia espacios al insertar o actualizar usuario
+-- normalizar correo y limpiar espacios al insertar o actualizar usuario
 CREATE OR ALTER TRIGGER dbo.trg_usuario_normalizar
 ON usuario
 AFTER INSERT, UPDATE

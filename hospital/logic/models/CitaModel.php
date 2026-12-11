@@ -47,7 +47,7 @@ class CitaModel
     }
 
     /**
-     * Obtiene las horas ocupadas (bloques de 30 min) para un doctor en un rango de fechas.
+     * Obtiener las horas ocupadas para un doctor en un rango de fechas.
      */
     public function obtenerHorariosOcupados(int $idDoctor, string $fechaInicio, string $fechaFin): array
     {

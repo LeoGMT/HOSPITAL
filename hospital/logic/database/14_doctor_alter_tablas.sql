@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- 1. Horario estructurado en empleados para validar jornadas (doctor y recepcionista)
+-- 1. Horario estructurado en empleados para validar jornadas
 IF COL_LENGTH('empleados', 'hora_entrada') IS NULL
 BEGIN
     ALTER TABLE empleados
@@ -34,7 +34,7 @@ BEGIN
 END
 GO
 
--- 2. Garantizar un único registro de doctor por usuario (1 especialidad activa a la vez)
+-- 2. registro de doctor con 1 especialidad activa a la vez)
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'uq_doctor_id_usuario')
 BEGIN
     CREATE UNIQUE INDEX uq_doctor_id_usuario
@@ -42,7 +42,7 @@ BEGIN
 END
 GO
 
--- 3. Tabla de solicitudes de cancelación de cita por doctor (aprobada por recepcionista en turno)
+-- 3. Tabla de solicitudes de cancelacion de cita por doctor
 IF OBJECT_ID('dbo.solicitud_cancelacion_cita', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.solicitud_cancelacion_cita (

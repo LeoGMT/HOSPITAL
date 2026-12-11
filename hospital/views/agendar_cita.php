@@ -8,7 +8,7 @@ $modelo = new CitaModel();
 $especialidades = $modelo->obtenerEspecialidades();
 $servicios = $modelo->obtenerServiciosActivos();
 
-// Agrupa doctores por especialidad
+// doctores por especialidad
 $doctoresPorEspecialidad = [];
 foreach ($especialidades as $esp) {
     $idEsp = (int) $esp['id_especialidad'];
@@ -56,7 +56,7 @@ $fechaMaxExclusivaCal = date('Y-m-d', strtotime('+3 months +1 day'));
 
         <form action="../logic/controllers/procesar_cita.php" method="POST" id="formAgendarCita" class="cita-card">
             <div class="cita-grid-2">
-                <!-- Paso 1: Especialidad -->
+                <!-- Especialidad -->
                 <div class="cita-campo">
                     <label for="id_especialidad">1. Selecciona una especialidad</label>
                     <select name="id_especialidad" id="id_especialidad" required>
@@ -69,7 +69,7 @@ $fechaMaxExclusivaCal = date('Y-m-d', strtotime('+3 months +1 day'));
                     </select>
                 </div>
 
-                <!-- Paso 2: Doctor -->
+                <!-- Eleccion de Doctor -->
                 <div class="cita-campo">
                     <label for="id_doctor">2. Selecciona un doctor</label>
                     <select name="id_doctor" id="id_doctor" required disabled>
@@ -97,13 +97,13 @@ $fechaMaxExclusivaCal = date('Y-m-d', strtotime('+3 months +1 day'));
                 </div>
             </div>
 
-            <!-- Paso 3: Calendario interactivo -->
+            <!-- Calendario -->
             <div class="cita-campo">
                 <label>3. Selecciona fecha en el calendario</label>
                 <div id="calendarioCitas"></div>
             </div>
 
-            <!-- Paso 4: Slots de 30 minutos -->
+            <!-- separacion de 30 minutos -->
             <div class="cita-campo">
                 <label>4. Selecciona un horario disponible (bloques de 30 min)</label>
                 <div id="contenedorSlots" class="slots-grid">
@@ -142,7 +142,7 @@ $fechaMaxExclusivaCal = date('Y-m-d', strtotime('+3 months +1 day'));
         let horariosOcupadosMapa = {}; // { 'YYYY-MM-DD': Set(['09:00', '09:30']) }
         let fechaActualSeleccionada = '';
 
-        // Genera slots cada 30 minutos de 08:00 a 19:30
+        // slots cada 30 minutos de 08:00 a 19:30
         function generarSlotsDia() {
             const slots = [];
             for (let h = 8; h <= 19; h++) {

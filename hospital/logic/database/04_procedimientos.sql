@@ -9,7 +9,7 @@ CREATE OR ALTER PROCEDURE dbo.sp_registrar_usuario
     @telefono             VARCHAR(30)  = NULL,
     @correo               VARCHAR(100),
     @contrasena_hash      VARCHAR(255),
-    -- Campos de empleado (Doctor, Administrador, Recepcionista)
+    -- Campos de empleado
     @horario_lab          VARCHAR(100) = NULL,
     @hora_entrada         TIME(0),
     @hora_salida          TIME(0),

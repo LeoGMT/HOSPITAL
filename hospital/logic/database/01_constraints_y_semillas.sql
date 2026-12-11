@@ -32,7 +32,7 @@ IF NOT EXISTS (SELECT 1 FROM Tipo_rol WHERE nombre_rol = 'Recepcionista')
     INSERT INTO Tipo_rol (nombre_rol, descripcion) VALUES ('Recepcionista', 'Personal de recepción, agenda y caja');
 GO
 
--- Especialidades base (coincidentes con el select de registro.php)
+-- Especialidades base
 IF NOT EXISTS (SELECT 1 FROM especialidad WHERE nombre_especialidad = 'Medicina General')
     INSERT INTO especialidad (nombre_especialidad, descripcion) VALUES ('Medicina General', 'Atención médica primaria');
 

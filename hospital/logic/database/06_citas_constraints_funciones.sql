@@ -1,7 +1,7 @@
 USE HOSPITAL;
 GO
 
--- Evita duplicar exactamente la misma fecha y hora para el mismo doctor en citas activas
+-- Evitar duplicar la misma fecha y hora para el mismo doctor
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'uq_cita_doctor_fecha_hora_activa')
 BEGIN
     CREATE UNIQUE INDEX uq_cita_doctor_fecha_hora_activa
@@ -10,7 +10,7 @@ BEGIN
 END
 GO
 
--- Función: calcula el porcentaje de devolución según horas de anticipación a la cita
+-- calcular el porcentaje de devolucion
 CREATE OR ALTER FUNCTION dbo.fn_calcular_reembolso_cancelacion (
     @fecha_cita DATE,
     @hora_cita  TIME(0)
@@ -34,7 +34,7 @@ BEGIN
 END;
 GO
 
--- Función: verifica si el paciente ya tiene una cita pendiente/activa con ese doctor
+-- verificar si el paciente ya tiene una cita con ese doctor
 CREATE OR ALTER FUNCTION dbo.fn_paciente_tiene_cita_pendiente_doctor (
     @id_paciente INT,
     @id_doctor   INT
